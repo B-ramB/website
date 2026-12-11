@@ -1,0 +1,19 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { getPublished } from '@/lib/content';
+
+const articles = await getPublished('articles');
+---
+
+<!-- TODO: build from the Figma "Learn" frame (article list). -->
+<Section id="learn" eyebrow="Learn" title="Articles">
+  <ul>
+    {articles.map((article) => (
+      <li>
+        <a href={`/articles/${article.id}/`}>{article.data.title}</a>
+        <p>{article.data.summary}</p>
+      </li>
+    ))}
+  </ul>
+  <a href="/articles/">All articles</a>
+</Section>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  date: Date;
+  tags: string[];
+}
+
+const { title, summary, date, tags } = Astro.props;
+---
+
+<!-- Shared layout for project and article detail pages. -->
+<BaseLayout title={title} description={summary}>
+  <article class="container">
+    <header>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <time datetime={date.toISOString()}>{date.toLocaleDateString('en-GB')}</time>
+      {tags.length > 0 && (
+        <ul>
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+    <slot />
+  </article>
+</BaseLayout>

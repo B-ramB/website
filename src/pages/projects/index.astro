@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublished } from '@/lib/content';
+
+const entries = await getPublished('projects');
+---
+
+<BaseLayout title="Projects">
+  <div class="container">
+    <h1>Projects</h1>
+    <ul>
+      {entries.map((entry) => (
+        <li>
+          <a href={`/projects/${entry.id}/`}>{entry.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

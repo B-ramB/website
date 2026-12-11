@@ -1,0 +1,19 @@
+---
+import { site } from '@/site.config';
+---
+
+<!-- TODO: build from the Figma "Hero" frame (photo, intro, call to action). -->
+<section id="hero">
+  <div class="container">
+    <p>{site.author.role}</p>
+    <h1>Hi, I'm {site.author.name}.</h1>
+    <p>Placeholder intro text.</p>
+    <a href="#build">See my work</a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-16);
+  }
+</style>

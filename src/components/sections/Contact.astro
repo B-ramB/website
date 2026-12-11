@@ -1,0 +1,10 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/site.config';
+---
+
+<!-- TODO: build from the Figma "Contact" frame. -->
+<Section id="contact" eyebrow="Contact" title="Get in touch">
+  <p>Placeholder contact text.</p>
+  <a href={`mailto:${site.author.email}`}>{site.author.email}</a>
+</Section>

@@ -1,0 +1,19 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { getPublished } from '@/lib/content';
+
+const projects = await getPublished('projects');
+---
+
+<!-- TODO: build from the Figma "Build" frame (project cards). -->
+<Section id="build" eyebrow="Build" title="Projects">
+  <ul>
+    {projects.map((project) => (
+      <li>
+        <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+        <p>{project.data.summary}</p>
+      </li>
+    ))}
+  </ul>
+  <a href="/projects/">All projects</a>
+</Section>

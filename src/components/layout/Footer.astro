@@ -1,0 +1,36 @@
+---
+import { site } from '@/site.config';
+
+const year = new Date().getFullYear();
+---
+
+<!-- TODO: build from the Figma "Footer" frame. -->
+<footer>
+  <div class="container">
+    <p>
+      &copy; {year} {site.author.name}
+    </p>
+    <ul>
+      {site.socials.map((social) => (
+        <li>
+          <a href={social.href} rel="me noopener">
+            {social.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: var(--space-8);
+    color: var(--color-muted);
+  }
+  ul {
+    display: flex;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+</style>
